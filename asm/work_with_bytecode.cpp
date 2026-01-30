@@ -15,6 +15,8 @@ void InitBytecode (bytecode_t* bytecode)
 
 void ResizeBytecode (bytecode_t* bytecode)
 {
+    assert(bytecode);
+
     bytecode->capacity *= 2;
     bytecode->data = (int *) realloc (bytecode->data, bytecode->capacity * sizeof (int));
 
@@ -39,6 +41,8 @@ void DestroyBytecode (bytecode_t* bytecode)
 
 void ClearBytecode (bytecode_t* bytecode)
 {
+    assert(bytecode);
+
     for (size_t i = 0; i < bytecode->size; ++i)
         bytecode->data[i] = 0;
 }

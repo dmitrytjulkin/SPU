@@ -9,4 +9,7 @@ FLAGS="-D _DEBUG -ggdb3 -std=c++17 -O0 -Wall -Wextra -Weffc++ -Wc++14-compat -Wm
 nonnull-attribute,null,return,returns-nonnull-attribute,shift,signed-integer-overflow,undefined,unreachable,vla-bound,vptr"
 
 
-g++ processor_main.cpp processor_init.cpp stack_operations.cpp stack_destroy.cpp stack_work_with_errors.cpp -o processor $FLAGS && ./processor
+g++ processor/processor_main.cpp processor/processor_init.cpp \
+    processor/processor_operations.cpp processor/processor_destroy.cpp\
+    stack/stack_operations.cpp stack/stack_destroy.cpp stack/stack_init.cpp\
+    stack/stack_work_with_errors.cpp -o processor_bin $FLAGS && ./processor_bin

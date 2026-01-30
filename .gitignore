@@ -1,5 +1,8 @@
-/asm
-/asm.dSYM
+/asm_bin.DSYM
+/processor_bin.DSYM
+/asm_bin
+/bytecode_file.txt
 /errcode_output.txt
-/processor
-/processor.dSYM
+/launch_asm.sh
+/launch_processor.sh
+/processor_bin

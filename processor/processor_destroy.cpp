@@ -12,12 +12,3 @@ void ProcessorDestroy (processor* spu)
 
     free (spu->bytecode.data);
 }
-
-stack_errcodes_type StackDestroy (stack_type* stack)
-{
-    assert (stack != NULL);
-
-    free (stack->data);
-
-    return NO_ERR;
-}

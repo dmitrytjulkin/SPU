@@ -1,24 +1,30 @@
 #include <stdio.h>
 #include <assert.h>
 #include <string.h>
+#include <math.h>
 
 #include "processor.h"
 
 int main ()
 {
-    processor spu;
+    processor spu = {};
 
     ProcessorInit (&spu);
-
     printf (GREEN "passed initializing\n" COLOR_RESET);
 
     ExecuteCommands (&spu);
-
     printf (GREEN "passed executing comands\n" COLOR_RESET);
 
     ProcessorDestroy (&spu);
-
     printf (GREEN "passed destroying processor\n" COLOR_RESET);
+
+    return 0;
+}
+
+bool IsZero (stack_elem_type a)
+{
+    if (fabs(a) < 1e-4)
+        return 1;
 
     return 0;
 }
@@ -34,6 +40,9 @@ stack_errcodes_type ExecuteCommands (processor* spu)
 
     while (cmd_code != 0) {
         cmd_code = spu->bytecode.data[spu->ic];
+//
+//         PrintStack (&(spu->stack), stdout);
+//         printf ("cmd = %d\n", cmd_code);
 
         ++spu->ic;
 

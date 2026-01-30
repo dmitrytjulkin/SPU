@@ -11,11 +11,12 @@ void InputArgForJump (char* input_array, int* inp_arr_index, bytecode_t* bytecod
 void InputArgForReg (char* input_array, int* inp_arr_index, bytecode_t* bytecode);
 void PrintWord (char* string);
 
+
 // TODO realloc: size --> capacity
 
 int main()
 {
-    FILE* input_ptr = fopen ("input.txt", "r");
+    FILE* input_ptr = fopen ("factorial.txt", "r");
     FILE* output_ptr = fopen ("bytecode_file.txt", "w");
 
     assert (input_ptr != NULL);

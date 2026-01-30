@@ -66,6 +66,7 @@ enum register_codes {
         RDI       = 8
 };
 
+
 enum label_list_condition {
         LABEL_LIST_NOT_FILLED = 0,
         LABEL_LIST_FILLED     = 1,
@@ -74,21 +75,19 @@ enum label_list_condition {
 extern cmds_t cmd_list[];
 extern cmds_t reg_list[];
 
-const int COUNT_OF_CMDS = 21;
-const int COUNT_OF_REGS = 8;
+const int COUNT_OF_CMDS = 21; //
+const int COUNT_OF_REGS = 8; //
 
 
 char* ReadInput (FILE* input);
 void ConvertToBytecode (char* input_array, bytecode_t* bytecode,
                         label_list_t* label_list, label_list_condition is_label_list_filled);
 
-
 void InitBytecode (bytecode_t* bytecode);
 void ResizeBytecode (bytecode_t* bytecode);
 void PrintBytecode (FILE* output_ptr, bytecode_t* bytecode);
 void DestroyBytecode (bytecode_t* bytecode);
 void ClearBytecode (bytecode_t* bytecode);
-
 
 void InitLabelList (label_list_t* label_list);
 void ResizeLabelList (label_list_t* label_list);
