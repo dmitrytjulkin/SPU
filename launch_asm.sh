@@ -9,5 +9,5 @@ FLAGS="-D _DEBUG -ggdb3 -std=c++17 -O0 -Wall -Wextra -Weffc++ -Wc++14-compat -Wm
 nonnull-attribute,null,return,returns-nonnull-attribute,shift,signed-integer-overflow,undefined,unreachable,vla-bound,vptr"
 
 
-g++ asm/asm_main.cpp asm/work_with_bytecode.cpp \
+g++ asm/asm_main.cpp asm/work_with_bytecode.cpp asm/asm_execution.cpp\
     asm/cmd_list.cpp asm/work_with_label_list.cpp -o ./asm_bin $FLAGS && ./asm_bin

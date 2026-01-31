@@ -15,13 +15,15 @@ struct label_list_t {
 };
 
 const int INITIAL_CAPACITY = 10;
+const int EXTRA_SIZE = 10;
 
 enum cmd_kind {
         FOR_LABEL   = -1,
         WITHOUT_ARG = 0,
         FOR_PUSH    = 1,
         FOR_JUMP    = 2,
-        FOR_REG     = 3
+        FOR_REG     = 3,
+        FOR_OP_MEM  = 4
 };
 
 struct cmds_t{
@@ -48,10 +50,12 @@ enum cmd_codes {
         JNE   = 13,
         JA    = 14,
         JAE   = 15,
-        PUSR  = 16,
+        PUSHR = 16,
         POPR  = 17,
-        CALL  = 18,
-        RET   = 19
+        PUSHM = 18,
+        POPM  = 19,
+        CALL  = 20,
+        RET   = 21
 };
 
 enum register_codes {
@@ -75,20 +79,21 @@ enum label_list_condition {
 extern cmds_t cmd_list[];
 extern cmds_t reg_list[];
 
-const int COUNT_OF_CMDS = 21; //
-const int COUNT_OF_REGS = 8; //
+const int COUNT_OF_CMDS = 23;
+const int COUNT_OF_REGS = 8;
 
 
 char* ReadInput (FILE* input);
+
 void ConvertToBytecode (char* input_array, bytecode_t* bytecode,
                         label_list_t* label_list, label_list_condition is_label_list_filled);
 
-void InitBytecode (bytecode_t* bytecode);
-void ResizeBytecode (bytecode_t* bytecode);
-void PrintBytecode (FILE* output_ptr, bytecode_t* bytecode);
+void InitBytecode    (bytecode_t* bytecode);
+void ResizeBytecode  (bytecode_t* bytecode);
+void PrintBytecode   (FILE* output_ptr, bytecode_t* bytecode);
 void DestroyBytecode (bytecode_t* bytecode);
-void ClearBytecode (bytecode_t* bytecode);
+void ClearBytecode   (bytecode_t* bytecode);
 
-void InitLabelList (label_list_t* label_list);
-void ResizeLabelList (label_list_t* label_list);
+void InitLabelList    (label_list_t* label_list);
+void ResizeLabelList  (label_list_t* label_list);
 void DestroyLabelList (label_list_t* label_list);

@@ -5,6 +5,8 @@
 
 #include "processor.h"
 
+stack_errcodes_type ExecuteCommands (processor* spu);
+
 int main ()
 {
     processor spu = {};
@@ -36,131 +38,120 @@ stack_errcodes_type ExecuteCommands (processor* spu)
     if ((errcode = StackVerify (&(spu->stack), __FILE__, __func__, __LINE__)) != NO_ERR)
         return errcode;
 
-    int cmd_code = spu->bytecode.data[spu->ic];
+    int cmd_code = spu->bytecode.data[spu->pc];
 
-    while (cmd_code != 0) {
-        cmd_code = spu->bytecode.data[spu->ic];
-//
-//         PrintStack (&(spu->stack), stdout);
-//         printf ("cmd = %d\n", cmd_code);
+    while (cmd_code != HLT) {
+        cmd_code = spu->bytecode.data[spu->pc];
 
-        ++spu->ic;
+        // PrintStack (&(spu->stack), stdout);
+        // printf ("cmd = %d\n", cmd_code);
+
+        ++spu->pc;
 
         switch (cmd_code) {
         case HLT:
             return NO_ERR;
 
         case PUSH:
-            errcode = StackPush (&(spu->stack), spu->bytecode.data[spu->ic]);
+            errcode = StackPush (&(spu->stack), spu->bytecode.data[spu->pc]);
 
-            ++spu->ic;
+            ++spu->pc;
 
             RETURN_IF_ERR;
-
             break;
 
         case ADD:
             errcode = StackAdd (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case SUB:
             errcode = StackSub (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case MUL:
             errcode = StackMul (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case DIV:
             errcode = StackDiv (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case SQRT:
             errcode = StackSqrt (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case IN:
             errcode = StackIn (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case OUT:
             errcode = StackOut (&(spu->stack));
 
             RETURN_IF_ERR;
-
             break;
 
         case JMP:
             StackJmp (spu);
-
             break;
 
         case JB:
             StackJb (spu);
-
             break;
 
         case JBE:
             StackJbe (spu);
-
             break;
 
         case JE:
             StackJe (spu);
-
             break;
 
         case JNE:
             StackJne (spu);
-
             break;
 
         case JAE:
             StackJae (spu);
-
             break;
 
         case JA:
             StackJa (spu);
-
             break;
 
-        case PUSR:
-            StackPusr (spu);
-
+        case PUSHR:
+            StackPushr (spu);
             break;
 
         case POPR:
             StackPopr (spu);
-
             break;
 
         case CALL:
             StackCall (spu);
-
             break;
 
         case RET:
             StackRet (spu);
+            break;
 
+        case PUSHM:
+            StackPushm (spu);
+            break;
+
+        case POPM:
+            StackPopm (spu);
             break;
 
         default:

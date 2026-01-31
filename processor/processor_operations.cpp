@@ -128,7 +128,7 @@ void StackJmp (processor* spu)
 {
     assert (spu != NULL);
 
-    spu->ic = spu->bytecode.data[spu->ic];
+    spu->pc = spu->bytecode.data[spu->pc];
 }
 
 void StackJb (processor* spu)
@@ -161,17 +161,14 @@ void StackJa (processor* spu)
     JUMP_WITH_CONDITION (>);
 }
 
-void StackPusr (processor* spu)
+void StackPushr (processor* spu)
 {
     assert (spu != NULL);
 
-    stack_elem_type cmd = spu->bytecode.data[spu->ic];
+    stack_elem_type index = spu->bytecode.data[spu->pc];
+    StackPush (&(spu->stack), spu->register_array[index]);
 
-    stack_elem_type a = spu->register_array[cmd];
-
-    StackPush (&(spu->stack), a);
-
-    ++spu->ic;
+    ++spu->pc;
 }
 
 void StackPopr (processor* spu)
@@ -179,21 +176,42 @@ void StackPopr (processor* spu)
     assert (spu != NULL);
 
     stack_errcodes_type errcode = NO_ERR;
-
     stack_elem_type a = StackPop (&(spu->stack), &errcode);
 
-    stack_elem_type cmd = spu->bytecode.data[spu->ic];
+    stack_elem_type index = spu->bytecode.data[spu->pc];
+    spu->register_array[index] = a;
 
-    spu->register_array[cmd] = a;
+    ++spu->pc;
+}
 
-    ++spu->ic;
+void StackPushm (processor* spu)
+{
+    assert (spu != NULL);
+
+    stack_elem_type index = spu->bytecode.data[spu->pc];
+    StackPush (&(spu->stack), spu->oper_memory[index]);
+
+    ++spu->pc;
+}
+
+void StackPopm (processor* spu)
+{
+    assert (spu != NULL);
+
+    stack_errcodes_type errcode = NO_ERR;
+    stack_elem_type a = StackPop (&(spu->stack), &errcode);
+
+    stack_elem_type index = spu->bytecode.data[spu->pc];
+    spu->oper_memory[index] = a;
+
+    ++spu->pc;
 }
 
 void StackCall (processor* spu)
 {
     assert (spu != NULL);
 
-    StackPush (&(spu->ret_stack), spu->ic + 1);
+    StackPush (&(spu->ret_stack), spu->pc + 1);
 
     StackJmp (spu);
 }
@@ -204,5 +222,5 @@ void StackRet (processor* spu)
 
     stack_errcodes_type errcode = NO_ERR;
 
-    spu->ic = StackPop (&(spu->ret_stack), &errcode);
+    spu->pc = StackPop (&(spu->ret_stack), &errcode);
 }

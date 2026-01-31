@@ -10,7 +10,6 @@ const stack_elem_type CANARY2 = (stack_elem_type) 0xBABEBABE;
 const stack_elem_type POISON = (stack_elem_type) 0xB011B011;
 
 const int CAPACITY_INIT = 5;
-const int EXTRA_SIZE = 10;
 const int SIZE_FOR_CANARY = 2;
 
 struct stack_type {

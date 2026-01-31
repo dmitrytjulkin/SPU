@@ -17,8 +17,10 @@ stack_errcodes_type StackInit (stack_type* stack)
     }
 
     stack->capacity = CAPACITY_INIT;
-    stack->data = (stack_elem_type*) calloc (stack->capacity + SIZE_FOR_CANARY, sizeof (stack_elem_type));
     stack->size = 0;
+
+    stack->data = (stack_elem_type*) calloc (stack->capacity + SIZE_FOR_CANARY, sizeof (stack_elem_type));
+    assert (stack->data != NULL);
 
     stack->data[0] = CANARY1;
 

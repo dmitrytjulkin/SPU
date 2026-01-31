@@ -11,6 +11,7 @@ stack_errcodes_type StackResize (stack_type* stack) {
     stack->capacity += EXTRA_SIZE;
 
     stack->data = (stack_elem_type*) realloc (stack->data, (stack->capacity + SIZE_FOR_CANARY) * sizeof(stack_elem_type));
+    assert (stack->data != NULL);
 
     for (size_t i = stack->size + 1; i <= stack->capacity; ++i)
         stack->data[i] = POISON;

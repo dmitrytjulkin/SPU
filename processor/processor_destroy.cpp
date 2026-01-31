@@ -1,11 +1,12 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <assert.h>
 
 #include "processor.h"
 
 void ProcessorDestroy (processor* spu)
 {
+    assert (spu != NULL);
+
     StackDestroy (&(spu->stack));
 
     StackDestroy (&(spu->ret_stack));

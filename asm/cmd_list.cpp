@@ -20,8 +20,10 @@ cmds_t cmd_list[] = {
         {"JNE",   JNE,   FOR_JUMP},
         {"JAE",   JAE,   FOR_JUMP},
         {"JA",    JA,    FOR_JUMP},
-        {"PUSR",  PUSR,  FOR_REG},
+        {"PUSHR", PUSHR, FOR_REG},
         {"POPR",  POPR,  FOR_REG},
+        {"PUSHM", PUSHM, FOR_OP_MEM},
+        {"POPM",  POPM,  FOR_OP_MEM},
         {"CALL",  CALL,  FOR_JUMP},
         {"RET",   RET,   WITHOUT_ARG}
 };
